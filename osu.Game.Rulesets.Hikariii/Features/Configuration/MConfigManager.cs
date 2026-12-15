@@ -31,7 +31,6 @@ namespace osu.Game.Rulesets.Hikariii.Features.Configuration
             base.InitialiseDefaults();
 
             //Other Settings
-            SetDefault(MSetting.UseAccelForDefault, true);
             SetDefault(MSetting.DoNotShowDisclaimer, false);
 
             //UI Settings
@@ -124,7 +123,6 @@ namespace osu.Game.Rulesets.Hikariii.Features.Configuration
     {
         OptUI,
         TrianglesEnabled,
-        UseAccelForDefault,
         MvisBgBlur,
         MvisIdleBgDim,
         MvisContentAlpha,
