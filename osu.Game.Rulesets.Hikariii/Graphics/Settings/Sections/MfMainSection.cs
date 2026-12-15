@@ -113,6 +113,5 @@ namespace osu.Game.Rulesets.Hikariii.Graphics.Settings
             this.Schedule(() => contentContainer.Add(subPanel));
         }
 
-        protected override LocalisableString Header => "Hikariii";
     }
 }
