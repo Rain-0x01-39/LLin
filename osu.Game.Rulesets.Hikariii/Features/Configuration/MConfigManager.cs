@@ -1,6 +1,3 @@
-// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
-// See the LICENCE file in the repository root for full licence text.
-
 #nullable disable
 
 using System;
@@ -10,6 +7,8 @@ using osu.Framework.Configuration;
 using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Platform;
 using osu.Game.Rulesets.Hikariii.Features.Player.Graphics.SideBar.Tabs;
+using osu.Game.Rulesets.Hikariii.Features.Player.Plugins.Bundle.BottomBar;
+using osu.Game.Rulesets.Hikariii.Features.Player.Plugins.Internal.OsuAudio;
 using osuTK.Graphics;
 
 namespace osu.Game.Rulesets.Hikariii.Features.Configuration
@@ -35,7 +34,6 @@ namespace osu.Game.Rulesets.Hikariii.Features.Configuration
 
             SetDefault(MSetting.DoNotShowDisclaimer, false);
 
-
             //UI Settings
             SetDefault(MSetting.OptUI, true);
             SetDefault(MSetting.TrianglesEnabled, true);
@@ -50,7 +48,6 @@ namespace osu.Game.Rulesets.Hikariii.Features.Configuration
             //MvisSettings
             SetDefault(MSetting.MvisContentAlpha, 1f, 0f, 1f);
             SetDefault(MSetting.MvisBgBlur, 0.2f, 0f, 1f);
-            SetDefault(MSetting.MvisStoryboardProxy, false);
             SetDefault(MSetting.MvisIdleBgDim, 0.8f, 0f, 1f);
             SetDefault(MSetting.MvisEnableBgTriangles, true);
             SetDefault(MSetting.MvisAdjustMusicWithFreq, true);
@@ -60,8 +57,8 @@ namespace osu.Game.Rulesets.Hikariii.Features.Configuration
             SetDefault(MSetting.MvisInterfaceRed, value: 0, 0, 255f);
             SetDefault(MSetting.MvisInterfaceGreen, value: 119f, 0, 255f);
             SetDefault(MSetting.MvisInterfaceBlue, value: 255f, 0, 255f);
-            SetDefault(MSetting.MvisCurrentAudioProvider, "DummyAudioPlugin@osu.Game.Rulesets.Hikariii.Feature.Player.Plugins.Internal.DummyAudio");
-            SetDefault(MSetting.MvisCurrentFunctionBar, "LegacyBottomBar@osu.Game.Rulesets.Hikariii.Feature.Player.Plugins.Bundle.BottomBar");
+            SetDefault(MSetting.MvisCurrentAudioProvider, OsuAudioPluginProvider.ID);
+            SetDefault(MSetting.MvisCurrentFunctionBar, StandardBottomBarProvider.ID);
 
             // Obsolete
             SetDefault(MSetting.MvisTabControlPosition, TabControlPosition.Right);
@@ -95,8 +92,14 @@ namespace osu.Game.Rulesets.Hikariii.Features.Configuration
             SetDefault(MSetting.MprisUseAvatarlogoAsCover, true);
             SetDefault(MSetting.MprisUpdateInterval, 500d, 100d, 1000d);
 
-            //排行榜
-            //SetDefault(MSetting.InGameLeaderboardState, LeaderboardState.Fold);
+            SetDefault(MSetting.MvisEnableAdvancedEnterLeaveAnimation, true);
+
+            SetDefault(MSetting.InjectButtonToNewSongSelect, true);
+
+            SetDefault(MSetting.UsePlatformAccentColor, true);
+
+            SetDefault(MSetting.IgnoreMediaControlWhenFocused, OperatingSystem.IsWindows());
+            SetDefault(MSetting.EnableOSDoNotDisturbWhenPlaying, true);
         }
 
         public Color4 GetCustomLoaderColor()
@@ -123,7 +126,6 @@ namespace osu.Game.Rulesets.Hikariii.Features.Configuration
         TrianglesEnabled,
 
         MvisBgBlur,
-        MvisStoryboardProxy,
         MvisIdleBgDim,
         MvisContentAlpha,
         MvisEnableBgTriangles,
@@ -159,12 +161,18 @@ namespace osu.Game.Rulesets.Hikariii.Features.Configuration
         EnableTray,
         EnableSystemNotifications,
         TrayIconName,
-
-
         InGameLeaderboardState,
         MvisAutoVSync,
         MvisPlayerSettingsMaxWidth,
-        MvisUseTriangleV2
+        MvisUseTriangleV2,
+
+        MvisEnableAdvancedEnterLeaveAnimation,
+
+        InjectButtonToNewSongSelect,
+
+        UsePlatformAccentColor,
+        IgnoreMediaControlWhenFocused,
+        EnableOSDoNotDisturbWhenPlaying
     }
 
     public enum GamemodeActivateCondition
