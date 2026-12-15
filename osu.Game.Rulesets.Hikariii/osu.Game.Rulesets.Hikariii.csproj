@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup Label="Project">
     <TargetFrameworks>
-      net8.0;
-      net8.0-windows10.0.22621.0
+      net10.0;
+      net10.0-windows10.0.22621.0
     </TargetFrameworks>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyTitle>osu.Game.Rulesets.IGPlayer</AssemblyTitle>
@@ -16,7 +16,7 @@
     <EmbeddedResource Include="Textures\**\*" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="ppy.osu.Game" Version="2026.730.0" />
+    <PackageReference Include="ppy.osu.Game" Version="2026.1026.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LLin.OSIntegrations\LLin.OSIntegrations.csproj" />
