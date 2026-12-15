@@ -34,7 +34,7 @@ public partial class ListenerLoader : AbstractHandler
     [
         new RulesetChangeListener(),
         new GameScreenHandler(),
-        new PreviewTrackHandler()
+
     ];
 
     public bool BeginInject(Storage storage, OsuGame? gameInstance, Scheduler scheduler)

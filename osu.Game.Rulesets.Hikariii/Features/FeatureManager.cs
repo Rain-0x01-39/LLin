@@ -3,7 +3,6 @@ using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics.Containers;
 using osu.Game.Configuration;
-using osu.Game.Rulesets.Hikariii.Features.DownloadAccel.AccelUtils;
 
 namespace osu.Game.Rulesets.Hikariii.Features;
 
@@ -16,7 +15,6 @@ public partial class FeatureManager : CompositeDrawable
     [BackgroundDependencyLoader]
     private void load(OsuConfigManager osuConfig)
     {
-        AccelExtensionsUtil.SetOsuConfigManager(osuConfig);
 
         try
         {
