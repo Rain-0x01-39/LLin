@@ -32,7 +32,7 @@ jobs:
 
       - name: Copy artifacts (Windows)
         run: |
-          env COPYONLY=true ./package.sh BuildHikariii.Windows windows
+          env COPYONLY=true ./package.sh BuildHikariii.Windows net10.0-windows10.0.22621.0
 
       - name: Upload artifacts (Windows)
         uses: actions/upload-artifact@v4
